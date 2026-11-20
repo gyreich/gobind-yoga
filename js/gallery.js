@@ -13,7 +13,6 @@
 
     const figureImg = lightbox.querySelector(".lightbox-figure img");
     const figureSource = lightbox.querySelector(".lightbox-figure source");
-    const caption = lightbox.querySelector(".lightbox-figcaption");
     const closeBtn = lightbox.querySelector(".lightbox-close");
     const prevBtn = lightbox.querySelector(".lightbox-prev");
     const nextBtn = lightbox.querySelector(".lightbox-next");
@@ -24,10 +23,9 @@
     function show(index) {
       currentIndex = (index + images.length) % images.length;
       const image = images[currentIndex];
-      figureSource.srcset = `images/${image.base}.webp`;
-      figureImg.src = `images/${image.base}.jpg`;
+      figureSource.srcset = `images/${image.base}.webp${image.v ? `?v=${image.v}` : ""}`;
+      figureImg.src = `images/${image.base}.jpg${image.v ? `?v=${image.v}` : ""}`;
       figureImg.alt = image.alt;
-      caption.textContent = image.alt;
     }
 
     function open(index) {

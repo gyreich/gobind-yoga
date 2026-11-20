@@ -93,9 +93,9 @@ function renderGalleryItem(image, index) {
     <li class="gallery-item" style="--ratio: ${ratio};">
       <button type="button" class="gallery-trigger" data-gallery-index="${index}" aria-haspopup="dialog">
         <picture>
-          <source srcset="images/${image.base}-thumb.webp" type="image/webp" />
+          <source srcset="images/${image.base}-thumb.webp${image.v ? `?v=${image.v}` : ""}" type="image/webp" />
           <img
-            src="images/${image.base}-thumb.jpg"
+            src="images/${image.base}-thumb.jpg${image.v ? `?v=${image.v}` : ""}"
             alt="${image.alt}"
             width="${image.width}"
             height="${image.height}"

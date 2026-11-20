@@ -30,9 +30,7 @@ MIRROR = {"seated-pranayama-class"}
 # Outputs listed in BLUR get these ellipses (l, t, r, b in source pixels,
 # before cropping) blurred beyond recognition: background faces that a
 # crop can't remove without losing part of Swaran's pose.
-BLUR = {
-    "assisted-backbend-training": [(990, 2600, 1200, 2860), (300, 2870, 500, 3100)],
-}
+BLUR = {}
 LIFT = {
     "standing-balance-class": 1.8,
     "hero-standing-bind": 1.25,
@@ -53,7 +51,8 @@ JOBS = [
     ("standing-bind-cropped.JPG", "hero-standing-bind", None),
     ("backbend-kneeling-cropped.JPG", "backbend-kneeling", None),
     ("extended-leg-cropped.JPG", "extended-leg-pose", None),
-    ("upward-dog-cropped.png", "upward-dog-class", None),
+    # Other students painted out by scripts/retouch_upward_dog.py.
+    ("upward-dog retouched.png", "upward-dog-class", None),
     # Square crop centered on Swaran and her mat, so she fills the frame;
     # the top edge sits just below the wall and baseboard.
     ("IMG_6174.JPG", "seated-forward-fold-home", (240, 600, 1260, 1620)),
@@ -61,9 +60,10 @@ JOBS = [
     # and the student in the foreground, whose head sits just below her hands.
     ("IMG_6175.JPG", "group-class-mysore-room", (955, 540, 2048, 1345)),
     # Manju Jois assisting Swaran (he gave permission to be shown, 2026-10-28).
-    # The top edge includes his head; the faces of the student photographing
-    # behind them and the student lying on the left are blurred (see BLUR).
-    ("IMG_3187.jpg", "assisted-backbend-training", (335, 2200, 3700, 4500)),
+    # The top edge includes his head. The other students (one photographing
+    # behind them, one lying on a mat) are painted out by
+    # scripts/retouch_training.py, which writes the "retouched" source.
+    ("IMG_3187 retouched.png", "assisted-backbend-training", (335, 2200, 3700, 4500)),
     # Swaran seated in front; the top edge sits below the faces of the three
     # students behind her, trimming only the top of her head wrap. The right
     # edge (left, once mirrored) is trimmed to the forward fold's 3:4 shape.

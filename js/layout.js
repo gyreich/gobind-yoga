@@ -26,6 +26,7 @@
       <div class="container header-inner">
         <a href="#home" class="brand" aria-label="Gobind Yoga — home">
           <img src="images/gobind-yoga-logo.png" alt="Gobind Yoga" class="brand-logo" width="900" height="264" />
+          <span class="brand-place">Santa Fe, New Mexico</span>
         </a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
           <span class="nav-toggle-icon" aria-hidden="true"></span>

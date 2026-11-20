@@ -28,7 +28,7 @@ const SITE_CONTENT = {
   bio: {
     paragraphs: [
       "Swaran Kaur Khalsa has practiced yoga for more than 30 years and has taught since 2006.",
-      "She is authorized in Level 1 and Level 2 Ashtanga Yoga by Manju Jois. She is grateful for extensive Ashtanga training with outstanding teachers including Manju Jois, Annie Pace, Tim Miller, and Mary Jo Mulligan.",
+      "She is authorized in Level 1 and Level 2 Ashtanga Yoga by Manju Jois. She is grateful for extensive Ashtanga training with outstanding teachers including Manju Jois, Nancy Gilgoff, Jorgen Christiansson, Annie Pace, Tim Miller, and Mary Jo Mulligan.",
       "Her current practice spans the Primary through Advanced Series.",
     ],
   },
@@ -190,7 +190,8 @@ const SITE_CONTENT = {
     },
     {
       base: "upward-dog-class",
-      alt: "Swaran lifts into upward-facing dog with her eyes closed during a group class.",
+      v: "20261112", // bump when the photo is re-edited, so phones fetch it fresh
+      alt: "Swaran lifts into upward-facing dog with her eyes closed.",
       width: 1031,
       height: 1525,
     },

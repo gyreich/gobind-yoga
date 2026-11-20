@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=20261113q" />
 
   <script type="application/ld+json">
   {
@@ -56,13 +56,19 @@
 
     <!-- ============================= HERO ============================= -->
     <section id="home" class="hero-fullbleed">
-      <img
-        class="hero-bg"
-        src="images/hero-swaran-side-plank.jpg"
-        alt="Swaran, wearing a shirt printed with the Gobind Yoga lotus, in a dynamic extended pose amid a full, active studio class."
-        width="1186"
-        height="677"
-      />
+      <!-- Phones held upright get the tall upward-dog photo; wider screens
+           keep the wide side plank. Same media query as the portrait CSS. -->
+      <picture>
+        <source media="(max-width: 900px) and (orientation: portrait)" srcset="images/upward-dog-class.webp?v=20261112" type="image/webp" />
+        <source media="(max-width: 900px) and (orientation: portrait)" srcset="images/upward-dog-class.jpg?v=20261112" />
+        <img
+          class="hero-bg"
+          src="images/hero-swaran-side-plank.jpg"
+          alt="Swaran, wearing a shirt printed with the Gobind Yoga lotus, practicing in the studio."
+          width="1186"
+          height="677"
+        />
+      </picture>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-overlay">
         <div class="container">
@@ -70,7 +76,7 @@
           <img class="hero-logo-mark" src="images/gobind-yoga-logo.png" alt="Gobind Yoga" width="900" height="264" />
           <p class="hero-eyebrow">Santa Fe, New Mexico</p>
           <div class="button-row">
-            <a class="btn btn-primary" href="#practice">Practice with Swaran</a>
+            <a class="btn btn-primary" href="#practice">Practice with Swaran<span class="btn-place">Santa Fe, New Mexico</span></a>
             <a class="btn btn-secondary" href="#about">Meet Swaran</a>
           </div>
           <div id="hero-announcement"></div>
@@ -102,7 +108,7 @@
           <div class="ornament-rule" aria-hidden="true"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
           <h2>Three decades of practice</h2>
           <p>Swaran Kaur Khalsa has practiced yoga for more than 30 years and has taught since 2006. She is authorized in Level&nbsp;1 and Level&nbsp;2 Ashtanga Yoga by Manju Jois.</p>
-          <p>She is grateful for extensive Ashtanga training with outstanding teachers including Manju Jois, Annie Pace, Tim Miller, and Mary Jo Mulligan. Her current practice spans the Primary through Advanced Series.</p>
+          <p>She is grateful for extensive Ashtanga training with outstanding teachers including Manju Jois, Nancy Gilgoff, Jorgen Christiansson, Annie Pace, Tim Miller, and Mary Jo Mulligan. Her current practice spans the Primary through Advanced Series.</p>
         </div>
       </div>
     </section>
@@ -120,7 +126,7 @@
           <div class="photo-frame photo-frame--simple">
             <div class="photo-frame__inner">
               <img
-                src="images/assisted-backbend-training.jpg"
+                src="images/assisted-backbend-training.jpg?v=20261112"
                 alt="Manju Jois supports Swaran's feet as she lowers into a deep chest-down backbend during a training session."
                 width="1600"
                 height="1094"
@@ -278,16 +284,15 @@
         <source type="image/webp" />
         <img src="" alt="" />
       </picture>
-      <figcaption class="lightbox-figcaption"></figcaption>
     </figure>
     <button type="button" class="lightbox-nav lightbox-next" aria-label="Next image">&rarr;</button>
   </div>
 
-  <script src="js/content.js"></script>
-  <script src="js/components.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/gallery.js"></script>
-  <script src="js/contact.js"></script>
+  <script src="js/content.js?v=20261113q"></script>
+  <script src="js/components.js?v=20261113q"></script>
+  <script src="js/layout.js?v=20261113q"></script>
+  <script src="js/gallery.js?v=20261113q"></script>
+  <script src="js/contact.js?v=20261113q"></script>
   <script>
     initLayout();
     document.getElementById("credential-list").innerHTML = SITE_CONTENT.credentials.map(renderCredentialTimelineItem).join("");
