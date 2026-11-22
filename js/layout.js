@@ -27,6 +27,10 @@
         <a href="#home" class="brand" aria-label="Gobind Yoga — home">
           <img src="images/gobind-yoga-logo.png" alt="Gobind Yoga" class="brand-logo" width="900" height="264" />
           <span class="brand-place">Santa Fe, New Mexico</span>
+          <span class="brand-tagline" aria-hidden="true">
+            <span class="brand-tagline-name">Ashtanga with Swaran</span>
+            <span class="brand-tagline-place">Santa Fe, New Mexico</span>
+          </span>
         </a>
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
           <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -148,5 +152,16 @@
       footerEl.innerHTML = renderFooter();
     }
     wireScrollSpy();
+    wireHeroLogo();
   };
+
+  // While the big hero logo is on screen, the top-bar logo hides (CSS does
+  // this on upright phones only), so the logo isn't shown twice at once.
+  function wireHeroLogo() {
+    const mark = document.querySelector(".hero-logo-mark");
+    if (!mark || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle("hero-logo-in-view", entry.isIntersecting);
+    }).observe(mark);
+  }
 })();

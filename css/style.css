@@ -456,6 +456,11 @@ section > .container {
   display: none;
 }
 
+/* Only shown on upright phones (see the portrait hero rules). */
+.brand-tagline {
+  display: none;
+}
+
 .nav-toggle {
   display: none;
   background: transparent;
@@ -697,25 +702,31 @@ section > .container {
    move the logo and buttons (with their glow) to the lower part of the
    banner so her face isn't hidden behind them. */
 @media (max-width: 900px) and (orientation: portrait) {
-  /* The photo is shown at full strength with no logo on it (the header
-     already has one); the two buttons sit on it at her waist. The workshop line sits just below
-     the photo, out of the picture but still on the first screen. The
-     section's bottom padding makes room for it. */
+  /* The two buttons and the workshop line sit on the photo at her waist,
+     under the logo. */
   #home.hero-fullbleed {
     display: block;
     min-height: 0;
-    padding-bottom: 4.2rem;
   }
 
+  /* The photo is cool (purples, dark floor), so it's warmed a little
+     here and by the peach wash below, to match the apricot top bar and
+     gold border above it. */
   .hero-bg {
     position: relative;
     display: block;
     height: 72vh;
     object-position: 60% 10%;
+    filter: sepia(0.18) saturate(1.08);
   }
 
+  /* A light peach wash over the whole photo (the same peach as the
+     wide-screen hero's), stopping where the photo ends. */
   .hero-scrim {
-    display: none;
+    display: block;
+    inset: 0 0 auto 0;
+    height: 72vh;
+    background: linear-gradient(rgba(223, 163, 126, 0.26), rgba(223, 163, 126, 0.26));
   }
 
   .hero-overlay {
@@ -729,19 +740,98 @@ section > .container {
     left: 0;
     right: 0;
     height: 72vh;
-    /* where the buttons sat under the logo */
-    padding-top: calc(31vh + 24vw + 0.75rem);
+    /* the logo sits across her chest, the buttons just under it; set a
+       little high so the workshop line below them fits on short phones */
+    padding-top: calc(28vh - 3vw);
   }
 
-  .hero-logo-mark {
-    display: none;
+  /* The logo across her chest, on a soft peach glow so the lettering reads
+     over the photo. The logo itself is 94% of the screen width (a 3%
+     margin each side, on every phone, since it's sized to the screen); the
+     padding pushes the glow well past both screen edges (the section clips
+     it), so it reads as a soft band of light rather than a box. The #home
+     prefix keeps the small-phone rule further down from shrinking it. */
+  #home .hero-logo-mark {
+    display: block;
+    box-sizing: border-box;
+    width: 144vw;
+    max-width: none;
+    padding: 2.4rem 25vw;
+    margin: -2.4rem 0 -1.4rem 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(62% 50% at 52% 50%, rgba(223, 163, 126, 0.82) 0%, rgba(223, 163, 126, 0.58) 50%, rgba(223, 163, 126, 0) 100%);
   }
 
+  /* So the logo isn't shown twice: while the big logo is on her chest, the
+     top bar shows "Ashtanga with Swaran / Santa Fe" in its place, and hands
+     over to the logo once it scrolls away (see wireHeroLogo in
+     js/layout.js). The bar keeps its height, so nothing jumps. */
+  .brand {
+    position: relative;
+  }
+
+  .brand-logo,
+  .brand-tagline {
+    transition: opacity 0.3s ease;
+  }
+
+  body.hero-logo-in-view .brand-logo {
+    opacity: 0;
+  }
+
+  .brand-tagline {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    inset: 0 auto 0 0;
+    white-space: nowrap;
+    color: var(--color-burgundy);
+    opacity: 0;
+  }
+
+  body.hero-logo-in-view .brand-tagline {
+    opacity: 1;
+  }
+
+  .brand-tagline-name {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.15;
+  }
+
+  .brand-tagline-place {
+    margin-top: 0.2rem;
+    color: var(--color-plum);
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+
+  /* The menu button as just its three lines, without the box. */
+  .nav-toggle {
+    border-color: transparent;
+  }
+
+  .nav-toggle-icon,
+  .nav-toggle-icon::before,
+  .nav-toggle-icon::after {
+    height: 2.5px;
+    border-radius: 2px;
+  }
+
+  /* The workshop line sits on the photo, pinned just above its bottom
+     edge so it's never cut off, whatever the phone's height (and, like
+     the buttons, above the logo's glow). */
   #hero-announcement {
     position: absolute;
-    top: calc(100% + 0.8rem);
+    z-index: 1;
     left: 0;
     right: 0;
+    bottom: 0.75rem;
   }
 
   #hero-announcement .hero-announcement {
@@ -751,16 +841,25 @@ section > .container {
     font-size: 0.8rem;
   }
 
-  /* The buttons stacked, the main one wider. */
+  /* The buttons stacked, the main one wider. They sit above the logo's
+     glow, which reaches down behind them (the logo's transform would
+     otherwise paint the glow over the top of the first button). */
   .hero-fullbleed .button-row {
+    position: relative;
+    z-index: 1;
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
   }
 
+  /* The main button sized to its words, like the one below it. */
   .hero-fullbleed .button-row .btn {
-    width: 15rem;
+    width: auto;
     justify-content: center;
+  }
+
+  .hero-fullbleed .button-row .btn-primary {
+    padding: 0.5rem 1.5rem;
   }
 
   .hero-fullbleed .btn {
@@ -783,28 +882,10 @@ section > .container {
     color: var(--color-ivory);
   }
 
-  /* The place name rides on the main button as a second line instead of
-     taking a line of its own. */
+  /* No place name in the hero on phones: "Santa Fe, New Mexico" is in
+     the top bar's first-screen text instead. */
   .hero-eyebrow {
     display: none;
-  }
-
-  .hero-fullbleed .btn-primary {
-    flex-direction: column;
-    gap: 0;
-    line-height: 1.2;
-    padding-top: 0.45rem;
-    padding-bottom: 0.45rem;
-  }
-
-  .btn-place {
-    display: block;
-    margin-top: 0.2rem;
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    opacity: 0.85;
   }
 
   .hero-announcement {
