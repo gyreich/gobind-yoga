@@ -28,7 +28,7 @@ const SITE_CONTENT = {
   bio: {
     paragraphs: [
       "Swaran Kaur Khalsa has practiced yoga for more than 30 years and has taught since 2006.",
-      "She is authorized in Level 1 and Level 2 Ashtanga Yoga by Manju Jois. She is grateful for extensive Ashtanga training with outstanding teachers including Manju Jois, Nancy Gilgoff, Jorgen Christiansson, Annie Pace, Tim Miller, and Mary Jo Mulligan.",
+      "She is authorized in Level 1 and Level 2 Ashtanga Yoga by Manju Jois. She is grateful for extensive Ashtanga training with outstanding teachers including Manju Jois, Nancy Gilgoff, Jörgen Christiansson, Annie Pace, Tim Miller, and Mary Jo Mulligan.",
       "Her current practice spans the Primary through Advanced Series.",
     ],
   },
