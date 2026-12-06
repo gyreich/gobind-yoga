@@ -64,6 +64,11 @@ JOBS = [
     # behind them, one lying on a mat) are painted out by
     # scripts/retouch_training.py, which writes the "retouched" source.
     ("IMG_3187 retouched.png", "assisted-backbend-training", (335, 2200, 3700, 4500)),
+    # Swaran with Manju Jois at home (he gave permission, 2026-10-28; photo
+    # from Swaran via the shared Drive folder, Dec 2026). Full length, head
+    # to feet; trims the beaded hanging and painting on the left, the clock
+    # above, and most of the doorway and bags on the right.
+    ("drive-Manju Ji.jpeg", "swaran-with-manju", (580, 729, 2433, 3627)),
     # Swaran seated in front; the top edge sits below the faces of the three
     # students behind her, trimming only the top of her head wrap. The right
     # edge (left, once mirrored) is trimmed to the forward fold's 3:4 shape.
