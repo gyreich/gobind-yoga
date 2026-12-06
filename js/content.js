@@ -27,9 +27,9 @@ const SITE_CONTENT = {
 
   bio: {
     paragraphs: [
-      "Swaran Kaur Khalsa has practiced yoga for more than 30 years and has taught since 2006.",
-      "She is authorized in Level 1 and Level 2 Ashtanga Yoga by Manju Jois. She is grateful for extensive Ashtanga training with outstanding teachers including Manju Jois, Nancy Gilgoff, Jörgen Christiansson, Annie Pace, Tim Miller, and Mary Jo Mulligan.",
-      "Her current practice spans the Primary through Advanced Series.",
+      "Swaran has practiced yoga for over 30 years and has taught nearly every day since 2006. She has shared the lineage with thousands of students, who have ranged from the ages of three to one hundred years old.",
+      "She is authorized in Level 1 and Level 2 Ashtanga Yoga by Manju Jois. She is grateful for extensive Ashtanga training with outstanding teachers including Manju Jois, Annie Pace, Nancy Gilgoff, Jörgen Christiansson, Tim Miller, and Mary Jo Mulligan.",
+      "Her current practice spans Primary through Advanced Series.",
     ],
   },
 
@@ -173,9 +173,9 @@ const SITE_CONTENT = {
   gallery: [
     // Two rows; rowEnd: true closes a row. Row one runs tall, wide, medium,
     // tall with burgundy at both ends and in the middle. Row two puts the
-    // standing twist in the center, with the seated photo (mirrored so she
-    // faces in) on the left and the arm balance (legs reaching in) on the
-    // right; their red mat and red backpack frame the middle.
+    // standing twist in the center, with the extended-leg pose on the left
+    // and the arm balance (legs reaching in) on the right. (The seated
+    // breathing photo moved to the "first class" section, Dec 2026.)
     {
       base: "hero-standing-bind",
       alt: "Swaran balances on one leg in a standing pose, hands pressed together at her chest, practicing in a sunlit studio.",
@@ -203,10 +203,10 @@ const SITE_CONTENT = {
       rowEnd: true,
     },
     {
-      base: "seated-pranayama-class",
-      alt: "Swaran sits cross-legged on a purple mat, eyes lowered, during a breathing practice in a group class.",
-      width: 1018,
-      height: 1358,
+      base: "extended-leg-pose",
+      alt: "Swaran balances seated with one leg extended straight overhead, practicing in a group class.",
+      width: 1114,
+      height: 1536,
     },
     {
       base: "standing-twist-home",
